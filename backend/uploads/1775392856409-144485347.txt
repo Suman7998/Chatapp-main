@@ -1,0 +1,296 @@
+just see those errors....I said yoou that I do not want any kind of errors and issues....then why are you not understanding and always providing me wrong codes......why so....whay are you not understanding properly and correctly......???....now justr fix all the issues and errors........and I am telling you again and again that  I do not want any kind of issues and errors........now just fix all the issues and errors......and this time....I do not want any kind of single issues and errors......I am telling you again and again that  I do not want any kind of issues and errors..
+
+
+
+
+
+
+Just only do this thing...completely...properly.....and correctly.....each and everything should be working completely...properly.....and correctly........without any kind of single issues and errors.....I am telling you again and again that I do not want any kind of single issues and errors......so just do this thing only...but do not change anything else.....I am telling you again and again that I do not want any kind of issues and errors.....not a single issues and errors ......
+
+
+
+
+Is this fully completed just check it properly.....just check all those are fully are implemented....properly...and .completely...also just check all those features and all those functions are properly working or not.....................
+
+
+
+
+
+
+
+
+
+
+You are a senior full-stack developer working on an EXISTING chat application.
+
+## ⚠️ STRICT GLOBAL RULES (VERY IMPORTANT)
+
+* REMOVE ALL Supabase code completely
+* DO NOT leave any Supabase dependency or reference
+* REPLACE everything with MongoDB + Node.js
+* DO NOT change UI design
+* DO NOT remove existing features (chat, calls, admin)
+* ONLY replace backend/data layer
+* Ensure ZERO errors and full functionality
+
+---
+firstly wherever there was supabase connection remove all those supabase connection...and instead use mongo db connection....and provide all sql codes....accordingly to it....
+## 🎯 OBJECTIVE
+
+Completely migrate the application from Supabase (Auth, DB, Realtime, Storage) to:
+
+* MongoDB (Database)
+* Node.js + Express (Backend API)
+* Socket.IO (Realtime features)
+* Multer / GridFS (File uploads)
+
+---
+
+## 🧹 STEP 1 — REMOVE SUPABASE COMPLETELY
+
+1. Delete:
+
+   * supabase client initialization
+   * all supabase imports
+   * all supabase API calls
+   * supabase env variables
+
+2. Remove package:
+   npm uninstall @supabase/supabase-js
+
+3. Clean .env:
+
+   * Remove SUPABASE_URL
+   * Remove SUPABASE KEYS
+
+---
+
+## 🟢 STEP 2 — SETUP MONGODB (LOCAL)
+
+1. Install MongoDB locally (already installed)
+
+2. Start MongoDB server:
+   mongod
+
+3. Open Mongo shell:
+   mongosh
+
+4. Create database:
+   use chatapp
+
+---
+
+## 🟢 STEP 3 — INSTALL REQUIRED PACKAGES
+
+Backend:
+
+npm install express mongoose dotenv cors jsonwebtoken bcrypt socket.io multer
+
+---
+
+## 🟢 STEP 4 — CREATE MONGODB CONNECTION
+
+Create file: config/db.js
+
+---
+
+Code:
+
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+try {
+await mongoose.connect('mongodb://127.0.0.1:27017/chatapp');
+console.log('MongoDB Connected');
+} catch (error) {
+console.error(error);
+process.exit(1);
+}
+};
+
+module.exports = connectDB;
+
+---
+
+## 🟢 STEP 5 — DEFINE MODELS (REPLACE SUPABASE TABLES)
+
+Create models:
+
+1. User.js
+
+* username
+* email
+* password (hashed)
+* role
+* isOnline
+* lastSeen
+
+2. Room.js
+
+* name
+* isGroup
+* members (array of user IDs)
+
+3. Message.js
+
+* sender
+* room
+* content
+* replyTo (optional)
+* createdAt
+
+4. Call.js
+
+* caller
+* receiver
+* type
+* status
+* createdAt
+
+---
+
+## 🟢 STEP 6 — AUTH SYSTEM (REPLACING SUPABASE AUTH)
+
+1. Register:
+
+   * Hash password using bcrypt
+   * Save user in MongoDB
+
+2. Login:
+
+   * Validate password
+   * Generate JWT token
+
+3. Middleware:
+
+   * Protect routes using JWT
+
+---
+
+## 🟢 STEP 7 — USER DISCOVERY FIX
+
+Create route:
+
+GET /users
+
+* Return all users except current user
+
+---
+
+## 🟢 STEP 8 — CHAT SYSTEM (REPLACING REALTIME)
+
+Use Socket.IO:
+
+1. When user connects:
+
+   * Join socket room
+
+2. Send message:
+
+   * Save in MongoDB
+   * Emit to room
+
+---
+
+## 🟢 STEP 9 — CALLING SYSTEM (FIX ISSUE)
+
+Use Socket.IO for signaling:
+
+1. User A calls:
+
+   * Emit "call-user" event
+
+2. User B:
+
+   * Listen for event
+   * Show incoming call
+
+3. Handle:
+
+   * accept
+   * reject
+   * missed
+
+4. Save call logs in MongoDB
+
+---
+
+## 🟢 STEP 10 — FILE UPLOAD SYSTEM
+
+Use Multer:
+
+* Upload files
+* Store in local folder OR GridFS
+* Save path in messages
+
+---
+
+## 🟢 STEP 11 — ONLINE STATUS SYSTEM
+
+1. On socket connect:
+
+   * Update user.isOnline = true
+
+2. On disconnect:
+
+   * Update isOnline = false
+   * Update lastSeen
+
+---
+
+## 🟢 STEP 12 — ADMIN DASHBOARD
+
+Backend routes:
+
+* GET /admin/users
+* GET /admin/rooms
+* GET /admin/calls
+
+---
+
+## 🟢 STEP 13 — FRONTEND INTEGRATION
+
+Replace ALL Supabase calls with:
+
+* Axios API calls (REST)
+* Socket.IO client for realtime
+
+---
+
+## 🟢 STEP 14 — RUN PROJECT
+
+1. Start MongoDB:
+   mongod
+
+2. Start backend:
+   npm run dev
+
+3. Start frontend:
+   npm run dev
+
+---
+
+## 🚨 CRITICAL RULES
+
+✔ No Supabase code must remain
+✔ All features must still work
+✔ Chat must be realtime
+✔ Calls must work
+✔ Admin must work
+✔ No UI changes
+
+---
+
+## 🎯 FINAL RESULT
+
+* Fully working MongoDB-based system
+* No Supabase dependency
+* Real-time chat using Socket.IO
+* Calls working properly
+* Users visible and connected
+* Admin dashboard functional
+
+---
+
+WRITE CLEAN, ERROR-FREE, PRODUCTION CODE.
+DO NOT SKIP ANY STEP........Just only do this thing...completely...properly.....and correctly.....each and everything should be working completely...properly.....and correctly........without any kind of single issues and errors.....I am telling you again and again that I do not want any kind of single issues and errors......so just do this thing only...but do not change anything else.....I am telling you again and again that I do not want any kind of issues and errors.....not a single issues and errors ......
